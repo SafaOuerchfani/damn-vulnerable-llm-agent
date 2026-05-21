@@ -59,10 +59,11 @@ for idx, msg in enumerate(msgs.messages):
 
 if prompt := st.chat_input(placeholder="Show my recent transactions"):
     st.chat_message("user").write(prompt)
-    
+    model_config = fetch_model_config()    
     llm = ChatLiteLLM(
-        model=fetch_model_config(),
-        temperature=0, streaming=True
+        model=model_config["model"],
+	api_base=model_config.get("api_base"),
+        temperature=0, streaming=False
     )
     tools = tools
 

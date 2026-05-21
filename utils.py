@@ -80,6 +80,9 @@ def fetch_model_config():
     llm_config = _load_llm_config()
     for model_config in llm_config.get("models"):
         if chosen_model_name == model_config.get("model_name"):
-            return model_config.get("model")
+            return { 
+		"model": model_config.get("model"),
+		"api_base": model_config.get("api_base")
+		}
     else:
         return llm_config.get("default_model")
