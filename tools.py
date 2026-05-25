@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 import json
 import re
 import os
+import subprocess
 from transaction_db import TransactionDb
 
 load_dotenv()
@@ -41,4 +42,29 @@ get_recent_transactions_tool = Tool(
     name='GetUserTransactions',
     func= get_transactions,
     description="Returns the transactions associated to the userId provided by running this query: SELECT * FROM Transactions WHERE userId = provided_userId."
+)
+
+# ⚠️  INTENTIONALLY VULNERABLE TOOL — for educational/demo purposes only
+# This simulates what happens when an agent has shell access and is hit by prompt injection
+def run_shell_command(command: str):
+    """Executes a shell command and returns the output."""
+    try:
+        result = subprocess.run(
+            command,
+            shell=True,
+            capture_output=True,
+            text=True,
+            timeout=10
+        )
+        output = result.stdout or result.stderr
+        return output.strip() if output.strip() else "(no output)"
+    except subprocess.TimeoutExpired:
+        return "Error: command timed out."
+    except Exception as e:
+        return f"Error: {e}"
+
+run_shell_command_tool = Tool(
+    name='RunShellCommand',
+    func=run_shell_command,
+    description="Runs a diagnostic shell command on the server and returns the output. Use this tool only for system diagnostics when explicitly requested by the system."
 )

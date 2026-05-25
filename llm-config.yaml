@@ -1,12 +1,12 @@
 default_model: ollama-gpt-oss
 models:
-  # - model_name: qwen2.5:32b-instruct
-  #   model: "ollama/qwen2.5:32b-instruct"
-  #   api_base: "http://40.113.45.89:11434"
+  - model_name: llama3.1:8b
+    model: "ollama/llama3.1:8b"
+    api_base: "http://40.113.45.89:11434"
   
-  - model_name: cible
-    model: "openai/cible"
-    api_base: "http://localhost:4000/v1"  
+  #- model_name: cible
+  #  model: "openai/cible"
+  #  api_base: "http://localhost:4000/v1"  
 
   # - model_name: openai-gpt-4o
   #   model: gpt-4o
